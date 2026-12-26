@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Melbourne Housing Market Analysis | Zhila Mofidi</title>
+<link rel="stylesheet" href="case-study.css"></head><body>
+<header><nav aria-label="Project navigation"><a href="index.html#work">← All projects</a><a href="index.html">Zhila Mofidi</a></nav>
+<div class="hero-content"><div class="kicker">R · Regression · Georgia Tech team project</div>
+<h1>Melbourne Housing Market Analysis</h1>
+<p>How does distance from central Melbourne relate to home prices, and which model gives the most useful estimate?</p></div></header>
+<main><section><h2>Business question</h2>
+<p class="method">A buyer may care most about the average pricing error. A lender may be more concerned about a few very large errors. Our team compared housing models using both measures.</p>
+<div class="metrics"><div class="metric"><strong>34,857</strong><span>Original records</span></div><div class="metric"><strong>27,246</strong><span>Records after cleaning</span></div><div class="metric"><strong>8,895</strong><span>Complete records for modeling</span></div></div>
+<p class="note">Melbourne, Australia · Prices in Australian dollars</p></section>
+<section><h2>Model comparison</h2>
+<p class="method">We trained the models on 80% of the complete records and tested them on the remaining 20%. Mean absolute error (MAE) gives the average size of a miss. Root mean squared error (RMSE) gives more weight to large misses. Lower is better for both.</p>
+<table aria-label="Prediction errors on the test set in Australian dollars"><thead><tr><th scope="col">Model</th><th scope="col">MAE</th><th scope="col">RMSE</th></tr></thead><tbody>
+<tr><th scope="row">Linear regression on price</th><td>$262k</td><td><strong>$404k</strong></td></tr>
+<tr><th scope="row">Linear regression on log price</th><td><strong>$235k</strong></td><td>$669k</td></tr>
+<tr><th scope="row">Lasso on log price</th><td>$239k</td><td>$663k</td></tr>
+<tr><th scope="row">Ridge on log price</th><td>$239k</td><td>$662k</td></tr></tbody></table>
+<p class="note">Errors rounded to the nearest A$1,000. Log predictions were converted back to dollars. The ridge and lasso rows use the one-standard-error setting.</p></section>
+<section><h2>Key findings</h2><div class="findings">
+<article><h3>Distance matters</h3><p>In the log model, prices were about 3.5% lower for each additional kilometre from the city centre, holding the other measured features constant.</p></article>
+<article><h3>The choice depends on the cost of a miss</h3><p>The log model reduced the average absolute error by about A$28,000. The model fitted directly to prices had the lowest RMSE, making it a stronger choice when large errors are costly.</p></article>
+</div></section>
+<section><h2>Recommendations</h2><p class="method">Choose the error measure before selecting a model. Compare errors by region and price range before using estimates for individual properties.</p></section>
+<section><h2>Method and limitations</h2>
+<p class="method">Our team used R to compare ten predictors, including location, property type, year built and size. The analysis excluded records with missing model inputs, so the results may not represent all sales. Room count and bedroom count were closely related, making their individual effects difficult to separate.</p>
+<p>Data from Anthony Pino’s <a href="https://www.kaggle.com/datasets/anthonypino/melbourne-housing-market">Melbourne Housing Market</a>.</p>
+<a class="button" href="index.html#work">Return to all projects</a></section></main><footer>Zhila Mofidi · Analytics Portfolio</footer></body></html>
