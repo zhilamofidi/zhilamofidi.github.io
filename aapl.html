@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apple Trading Strategy Backtest | Zhila Mofidi</title>
+<link rel="stylesheet" href="case-study.css"></head><body>
+<header><nav aria-label="Project navigation"><a href="index.html#work">← All projects</a><a href="index.html">Zhila Mofidi</a></nav>
+<div class="hero-content"><div class="kicker">Finance</div>
+<h1>Apple Trading Strategy Backtest</h1><p>Python · MongoDB · SQLite</p></div></header>
+<main><section><h2>Business question</h2><p class="method">How can we compare a model that predicts Apple’s daily price direction with a simple buy-and-hold strategy?</p>
+<div class="metrics"><div class="metric"><strong>1 month</strong><span>Historical sample</span></div><div class="metric"><strong>AAPL</strong><span>Apple stock</span></div><div class="metric"><strong>SPY</strong><span>Market benchmark</span></div></div>
+<a class="button" href="https://github.com/zhilamofidi/aapl-strategy-backtesting">View project on GitHub ↗</a></section>
+<section><h2>Strategy evaluation</h2><div class="findings"><article><h3>From prices to signals</h3><p>I used past returns and five-day volatility to generate up or down predictions with a random forest classifier.</p></article><article><h3>Comparing strategies</h3><p>I compared cumulative returns against buying and holding Apple shares. Directional accuracy measures how often the signal was correct. The Sharpe ratio relates excess return to volatility.</p></article></div></section>
+<section><h2>Recommendations</h2><p class="method">Repeat the comparison over longer periods and different market conditions, using only past information at each prediction date. Include trading costs before judging performance.</p></section>
+<section><h2>Method and limitations</h2><p class="method">I collected prices and volume with yfinance, stored raw data in MongoDB and prepared model inputs in SQLite. The short sample supports a demonstration of the workflow. It provides too little evidence to claim a lasting advantage.</p>
+<a class="button" href="index.html#work">Return to all projects</a></section></main><footer>Zhila Mofidi · Analytics Portfolio</footer></body></html>
